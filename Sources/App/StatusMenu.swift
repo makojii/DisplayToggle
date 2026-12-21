@@ -58,13 +58,11 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         let row = NSView(frame: NSRect(x: 0, y: 0, width: 280, height: 32))
 
         let label = NSTextField(labelWithString: entry.name)
-        label.textColor = entry.isEnabled ? .labelColor : .secondaryLabelColor
         label.lineBreakMode = .byTruncatingTail
         label.translatesAutoresizingMaskIntoConstraints = false
 
-        let toggle = NSSwitch()
-        toggle.controlSize = .small
-        toggle.state = entry.isEnabled ? .on : .off
+        let toggle = ToggleSwitch()
+        toggle.isOn = entry.isEnabled
         toggle.isEnabled = isToggleable
         toggle.tag = Int(entry.id)
         toggle.target = self
@@ -86,8 +84,8 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         return row
     }
 
-    @objc private func handleSwitch(_ sender: NSSwitch) {
-        let isSucceeded = controller.setEnabled(sender.state == .on, id: UInt32(sender.tag))
+    @objc private func handleSwitch(_ sender: ToggleSwitch) {
+        let isSucceeded = controller.setEnabled(sender.isOn, id: UInt32(sender.tag))
         if !isSucceeded {
             NSSound.beep()
         }
